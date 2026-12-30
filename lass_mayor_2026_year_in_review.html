@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lass Mayor — 2026 Year in Review</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Clean Body), Caveat (Handwritten Notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            parchment: '#F3EDE2',
+            charcoal: '#1E1E1E',
+            muted: '#6B655D',
+            terracotta: '#D96B43',
+            sage: '#7D9B76',
+            mustard: '#D4A359',
+            navy: '#2B3A4E',
+            berry: '#9E4762',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 107, 107, 0.18), transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(255, 209, 102, 0.28), transparent 35%),
+        radial-gradient(circle at 75% 85%, rgba(6, 214, 160, 0.20), transparent 38%),
+        radial-gradient(circle at 15% 88%, rgba(168, 85, 247, 0.16), transparent 35%),
+        #FFFDF9;
+      color: #1E1E1E;
+      background-attachment: fixed;
+    }
+
+    /* Vibrant gradient text helper */
+    .text-gradient-fun {
+      background: linear-gradient(120deg, #FF5E62 0%, #D96B43 25%, #F59E0B 50%, #10B981 75%, #8B5CF6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineGradient 8s ease infinite;
+    }
+
+    @keyframes shineGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Subtle fade & slide animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Interactive Gift Envelope Reveal */
+    .envelope-card {
+      background: linear-gradient(135deg, #FFF5EE 0%, #FFFFFF 55%, #F0FDF4 100%);
+      box-shadow: 0 25px 60px -15px rgba(217, 107, 67, 0.25), 0 10px 25px -10px rgba(139, 92, 246, 0.15);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 32px 70px -15px rgba(217, 107, 67, 0.35);
+    }
+
+    /* Editorial Drop Cap for the Appreciation Letter */
+    .drop-cap::first-letter {
+      font-family: "Playfair Display", Georgia, serif;
+      float: left;
+      font-size: 4.2rem;
+      line-height: 0.78;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      font-weight: 700;
+      color: var(--accent-color, #D96B43);
+    }
+
+    /* Polaroid frame styling */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 12px 12px 20px 12px;
+      box-shadow: 0 12px 30px -10px rgba(30, 30, 30, 0.15), 0 4px 10px -4px rgba(30, 30, 30, 0.06);
+      border-radius: 4px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 45px -12px rgba(30, 30, 30, 0.22);
+      z-index: 20;
+    }
+
+    /* Washi tape accent */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 22px;
+      background: rgba(212, 163, 89, 0.35);
+      backdrop-filter: blur(1px);
+      border-left: 1px dashed rgba(30,30,30,0.12);
+      border-right: 1px dashed rgba(30,30,30,0.12);
+      z-index: 10;
+    }
+
+    /* Organic Polaroid rotations */
+    .tilt-1 { transform: rotate(-2.2deg); }
+    .tilt-2 { transform: rotate(1.8deg); }
+    .tilt-3 { transform: rotate(-1.1deg); }
+    .tilt-4 { transform: rotate(2.6deg); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D8CFC2; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C2B5A4; }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-charcoal">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Lightbox Modal for Photos -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/90 backdrop-blur-sm p-4 sm:p-8" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition" aria-label="Close photo">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl w-full bg-white p-3 sm:p-5 rounded-md shadow-2xl animate-fade-up" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Enlarged memory" class="w-full max-h-[72vh] object-contain rounded bg-parchment/40" />
+      <p id="lightbox-caption" class="font-hand text-2xl sm:text-3xl text-center text-charcoal mt-4 mb-1 px-2"></p>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4" onclick="closeAdminModal(event)">
+    <div class="bg-cream border border-charcoal/10 w-full max-w-md rounded-2xl shadow-2xl p-6 sm:p-8 animate-fade-up relative" onclick="event.stopPropagation()">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-muted hover:text-charcoal p-2 rounded-full hover:bg-parchment transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-terracotta mb-3">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Creator Studio
+      </div>
+      <h2 class="font-serif text-3xl font-bold text-charcoal">Welcome back, Lass Mayor</h2>
+      <p class="text-sm text-muted mt-2 mb-6">Enter your studio password to curate letters, photos, and videos.</p>
+
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="admin-password-input" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Password</label>
+          <input
+            type="password"
+            id="admin-password-input"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition text-base"
+            required
+          />
+          <p id="admin-login-error" class="hidden text-xs text-red-600 mt-2 font-medium"></p>
+        </div>
+        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-charcoal text-cream font-semibold hover:bg-terracotta transition shadow-lg shadow-charcoal/10 flex items-center justify-center gap-2">
+          <span>Enter Studio</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal (No browser confirm()) -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4" onclick="closeDeleteModal(event)">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center animate-fade-up" onclick="event.stopPropagation()">
+      <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="trash-2" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-charcoal">Delete Memory Box?</h3>
+      <p id="delete-modal-text" class="text-sm text-muted mt-2 mb-6">This action cannot be undone.</p>
+      <div class="flex gap-3">
+        <button onclick="closeDeleteModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-charcoal/15 font-medium text-charcoal hover:bg-parchment transition">Cancel</button>
+        <button id="confirm-delete-btn" onclick="executeDelete()" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 transition">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: LANDING / GUEST ENTRY (MAGAZINE COVER)            -->
+  <!-- ========================================================= -->
+  <main id="view-landing" class="flex-1 flex flex-col justify-between min-h-screen">
+    <!-- Top Issue Bar -->
+    <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-charcoal/10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-charcoal/80">
+          ISSUE NO. 2026 &bull; SPECIAL EDITION
+        </span>
+      </div>
+      <button onclick="openAdminModal()" class="text-xs font-semibold tracking-wider uppercase text-muted hover:text-charcoal flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-parchment transition">
+        <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Creator Studio</span>
+      </button>
+    </header>
+
+    <!-- Center Editorial Cover -->
+    <section class="flex-1 flex items-center justify-center px-5 py-12 sm:py-16">
+      <div class="max-w-3xl w-full text-center relative animate-fade-up">
+        <!-- Decorative floating stamps -->
+        <div class="hidden md:block absolute -top-10 -left-8 polaroid tilt-1 w-28 p-2 opacity-90 animate-float pointer-events-none">
+          <div class="bg-sage/20 h-20 rounded-sm flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-8 h-8 text-sage"></i>
+          </div>
+          <p class="font-hand text-sm text-center mt-1 text-charcoal/80">good times</p>
+        </div>
+
+        <div class="hidden md:block absolute -bottom-8 -right-6 polaroid tilt-4 w-28 p-2 opacity-90 animate-float pointer-events-none" style="animation-delay: 1.5s;">
+          <div class="bg-mustard/20 h-20 rounded-sm flex items-center justify-center">
+            <i data-lucide="heart" class="w-8 h-8 text-terracotta"></i>
+          </div>
+          <p class="font-hand text-sm text-center mt-1 text-charcoal/80">with love</p>
+        </div>
+
+        <p class="font-hand text-2xl sm:text-3xl text-terracotta mb-3">A Year-End Appreciation Archive</p>
+
+        <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[0.95] text-gradient-fun">
+          Lass Mayor
+        </h1>
+
+        <div class="flex items-center justify-center gap-4 my-6">
+          <span class="h-0.5 w-12 sm:w-20 rounded-full bg-gradient-to-r from-transparent to-terracotta"></span>
+          <span class="px-3.5 py-1 rounded-full bg-white/80 border border-terracotta/20 shadow-sm text-xs font-bold uppercase tracking-[0.22em] text-charcoal">
+            ✨ Memory Box &bull; 2026 ✨
+          </span>
+          <span class="h-0.5 w-12 sm:w-20 rounded-full bg-gradient-to-l from-transparent to-sage"></span>
+        </div>
+
+        <p class="text-base sm:text-lg text-charcoal/80 max-w-xl mx-auto leading-relaxed mb-10 font-medium">
+          Every person in this archive has their own colorful private chapter—filled with letters, Polaroid moments, and videos from an unforgettable year.
+        </p>
+
+        <!-- Unlock Form Card -->
+        <div class="max-w-md mx-auto bg-white/95 backdrop-blur border-2 border-charcoal/10 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-terracotta/10 relative overflow-hidden">
+          <div class="h-1.5 w-full absolute top-0 left-0 bg-gradient-to-r from-terracotta via-mustard via-sage to-berry"></div>
+          <form id="unlock-form" onsubmit="handleUnlock(event)" class="space-y-3 pt-1">
+            <label for="access-code-input" class="block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+              Enter Your Secret Code
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                id="access-code-input"
+                placeholder="e.g. DEMO2026"
+                class="flex-1 px-4 py-3.5 rounded-2xl bg-cream border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-center sm:text-left font-semibold tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-muted/70 transition"
+                autocomplete="off"
+                required
+              />
+              <button
+                type="submit"
+                id="unlock-btn"
+                class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-terracotta to-mustard text-white font-bold hover:brightness-105 transition shadow-lg shadow-terracotta/25 flex items-center justify-center gap-2 shrink-0"
+              >
+                <span>Open</span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p id="unlock-error" class="hidden text-xs sm:text-sm text-terracotta font-medium pt-1"></p>
+          </form>
+
+          <div class="mt-4 pt-4 border-t border-charcoal/10 flex items-center justify-between text-xs text-muted">
+            <span>🎁 Each code unlocks a private box</span>
+            <button type="button" onclick="fillDemoCode()" class="font-bold text-terracotta hover:text-charcoal underline underline-offset-4 transition">
+              Try DEMO2026
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-6 border-t border-charcoal/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <p>Curated with gratitude &bull; &copy; 2026 Lass Mayor</p>
+      <button onclick="openAdminModal()" class="hover:text-charcoal transition flex items-center gap-1.5 font-medium">
+        <i data-lucide="feather" class="w-3.5 h-3.5"></i> Creator Studio
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: GUEST MEMORY BOX VIEWER (MAGAZINE SPREAD)         -->
+  <!-- ========================================================= -->
+  <div id="view-viewer" class="hidden min-h-screen flex-col">
+    <!-- Sticky Minimal Navbar -->
+    <nav class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-charcoal/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-2">
+        <button onclick="goHome()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-charcoal hover:text-terracotta transition py-1.5 px-3 rounded-full hover:bg-parchment">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Back to Cover</span>
+        </button>
+
+        <span class="hidden md:inline text-[11px] font-bold tracking-[0.22em] uppercase text-muted">
+          Lass Mayor &bull; Issue 2026
+        </span>
+
+        <div class="flex items-center gap-2">
+          <!-- Ambient Music Toggle -->
+          <button id="music-toggle-btn" onclick="toggleAmbientMusic()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal bg-white border border-charcoal/15 hover:border-terracotta py-1.5 px-3 rounded-full shadow-sm transition" title="Toggle cozy chimes">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-terracotta"></i>
+            <span id="music-toggle-label">Music Off</span>
+          </button>
+
+          <button id="viewer-copy-link-btn" onclick="copyCurrentBoxLink()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal bg-white border border-charcoal/15 hover:border-charcoal/30 py-1.5 px-3.5 rounded-full shadow-sm transition">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Interactive Sealed Gift Envelope Reveal Overlay -->
+    <div id="envelope-reveal" class="hidden flex-1 items-center justify-center px-5 py-16 animate-fade-up">
+      <div onclick="breakEnvelopeSeal()" class="envelope-card cursor-pointer max-w-md w-full rounded-3xl border-2 border-terracotta/20 p-8 sm:p-10 text-center relative overflow-hidden">
+        <div class="h-2 w-full absolute top-0 left-0 bg-gradient-to-r from-terracotta via-mustard via-sage to-berry"></div>
+        <div class="text-xs font-bold uppercase tracking-[0.24em] text-terracotta mb-4">Special Delivery &bull; 2026</div>
+        <p class="font-hand text-3xl text-muted mb-1">A private memory box for</p>
+        <h2 id="envelope-recipient-name" class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mb-8 leading-tight">Friend</h2>
+
+        <!-- Wax Seal Button -->
+        <div class="relative inline-flex items-center justify-center my-2">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-terracotta to-berry shadow-xl shadow-terracotta/30 flex items-center justify-center text-white border-4 border-white/80 transform transition hover:scale-110 active:scale-95">
+            <i data-lucide="mail-open" class="w-9 h-9"></i>
+          </div>
+          <span class="absolute -bottom-3 px-3 py-1 rounded-full bg-charcoal text-cream text-[10px] font-bold uppercase tracking-widest shadow">
+            Tap to Open
+          </span>
+        </div>
+
+        <p class="text-xs text-muted mt-8">From <span id="envelope-signoff" class="font-semibold text-charcoal">Lass Mayor</span> &bull; With gratitude</p>
+      </div>
+    </div>
+
+    <!-- Dynamic Magazine Spread Container -->
+    <article id="viewer-content" class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
+      <!-- Populated dynamically via JS -->
+    </article>
+
+    <!-- Viewer Footer -->
+    <footer class="border-t border-charcoal/10 py-10 px-5 text-center bg-parchment/40">
+      <p class="font-hand text-3xl text-charcoal mb-2" id="viewer-footer-signoff">With love, Lass Mayor</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-muted">Private Edition &bull; 2026 Year in Review</p>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: CREATOR STUDIO (ADMIN DASHBOARD)                  -->
+  <!-- ========================================================= -->
+  <div id="view-admin" class="hidden min-h-screen flex-col bg-cream">
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-charcoal text-cream flex items-center justify-center font-serif font-bold text-lg">L</div>
+          <div>
+            <h1 class="font-serif text-xl font-bold leading-none text-charcoal">Creator Studio</h1>
+            <p class="text-xs text-muted mt-0.5">Lass Mayor &bull; 2026 Archive</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openBoxEditor()" class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs sm:text-sm font-semibold hover:bg-terracotta/90 transition shadow-sm flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>New Memory Box</span>
+          </button>
+          <button onclick="exitAdmin()" class="px-3.5 py-2 rounded-xl border border-charcoal/15 text-xs sm:text-sm font-medium text-charcoal hover:bg-parchment transition flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Exit Studio</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-10">
+      <!-- Dashboard List View -->
+      <div id="admin-list-panel" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-1">Your Collection</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Memory Boxes</h2>
+          </div>
+          <p id="admin-stats" class="text-sm text-muted font-medium">Loading...</p>
+        </div>
+
+        <div id="admin-boxes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Create / Edit Form Panel -->
+      <div id="admin-editor-panel" class="hidden max-w-3xl mx-auto animate-fade-up">
+        <button onclick="closeBoxEditor()" class="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-charcoal mb-6 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Dashboard
+        </button>
+
+        <div class="bg-white rounded-3xl border border-charcoal/10 shadow-sm p-6 sm:p-8 space-y-8">
+          <div class="border-b border-charcoal/10 pb-5">
+            <h2 id="editor-heading" class="font-serif text-3xl font-bold text-charcoal">Create Memory Box</h2>
+            <p class="text-sm text-muted mt-1">Craft a personal magazine spread with a private access code.</p>
+          </div>
+
+          <form id="box-editor-form" onsubmit="handleSaveBox(event)" class="space-y-7">
+            <input type="hidden" id="edit-box-id" />
+
+            <!-- Name & Code -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Recipient Name *</label>
+                <input type="text" id="field-name" required placeholder="e.g. Tobi Adeyemi" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none transition" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Secret Access Code *</label>
+                <div class="flex gap-2">
+                  <input type="text" id="field-code" required placeholder="e.g. TOBI2026" class="flex-1 px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none uppercase font-semibold tracking-wider transition" />
+                  <button type="button" onclick="generateSecretCode()" class="px-3.5 py-3 rounded-xl bg-parchment hover:bg-charcoal hover:text-cream text-charcoal text-xs font-semibold transition shrink-0" title="Generate playful code">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtitle & Signoff -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Subtitle / Tagline</label>
+                <input type="text" id="field-subtitle" placeholder="e.g. Partner in Crime" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Sign-off Name</label>
+                <input type="text" id="field-signoff" value="Lass Mayor" placeholder="Lass Mayor" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Theme Accent Color -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2.5">Theme Accent Color</label>
+              <div class="flex flex-wrap gap-3" id="theme-color-picker">
+                <button type="button" data-color="#D96B43" class="theme-swatch flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-charcoal bg-cream text-xs font-semibold transition">
+                  <span class="w-4 h-4 rounded-full" style="background:#D96B43"></span> Terracotta
+                </button>
+                <button type="button" data-color="#7D9B76" class="theme-swatch flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-transparent bg-cream text-xs font-semibold transition">
+                  <span class="w-4 h-4 rounded-full" style="background:#7D9B76"></span> Sage
+                </button>
+                <button type="button" data-color="#2B3A4E" class="theme-swatch flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-transparent bg-cream text-xs font-semibold transition">
+                  <span class="w-4 h-4 rounded-full" style="background:#2B3A4E"></span> Midnight Navy
+                </button>
+                <button type="button" data-color="#9E4762" class="theme-swatch flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-transparent bg-cream text-xs font-semibold transition">
+                  <span class="w-4 h-4 rounded-full" style="background:#9E4762"></span> Berry Rose
+                </button>
+                <button type="button" data-color="#D4A359" class="theme-swatch flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-transparent bg-cream text-xs font-semibold transition">
+                  <span class="w-4 h-4 rounded-full" style="background:#D4A359"></span> Mustard Gold
+                </button>
+              </div>
+              <input type="hidden" id="field-accent" value="#D96B43" />
+            </div>
+
+            <!-- Pull Quote -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Opening Pull-Quote</label>
+              <input type="text" id="field-quote" placeholder="e.g. Some people turn ordinary days into favorite memories." class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none transition font-serif italic text-lg" />
+            </div>
+
+            <!-- Appreciation Letter -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Appreciation Letter</label>
+              <textarea id="field-letter" rows="7" placeholder="Write your heartfelt year-end letter here... Press Enter twice for new paragraphs." class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 focus:border-terracotta outline-none transition leading-relaxed"></textarea>
+            </div>
+
+            <!-- Photos Manager -->
+            <div class="pt-4 border-t border-charcoal/10 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-charcoal">Captured Moments (Photos)</h3>
+                  <p class="text-xs text-muted">Upload images from your device or paste direct image URLs.</p>
+                </div>
+                <div class="flex gap-2">
+                  <label class="cursor-pointer px-3 py-2 rounded-xl bg-parchment hover:bg-charcoal hover:text-cream text-charcoal text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Photo
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoFileUpload(event)" />
+                  </label>
+                  <button type="button" onclick="addPhotoUrlRow()" class="px-3 py-2 rounded-xl border border-charcoal/15 hover:bg-parchment text-charcoal text-xs font-semibold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="link-2" class="w-3.5 h-3.5"></i> Add URL
+                  </button>
+                </div>
+              </div>
+              <div id="editor-photos-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Videos Manager -->
+            <div class="pt-4 border-t border-charcoal/10 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-charcoal">Reels & Videos</h3>
+                  <p class="text-xs text-muted">Supports YouTube links, Google Drive share links, or direct MP4 URLs.</p>
+                </div>
+                <button type="button" onclick="addVideoRow()" class="px-3 py-2 rounded-xl border border-charcoal/15 hover:bg-parchment text-charcoal text-xs font-semibold transition inline-flex items-center gap-1.5">
+                  <i data-lucide="video" class="w-3.5 h-3.5"></i> Add Video
+                </button>
+              </div>
+              <div id="editor-videos-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Save Actions -->
+            <div class="pt-6 border-t border-charcoal/10 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+              <button type="button" onclick="closeBoxEditor()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-charcoal/15 font-semibold text-charcoal hover:bg-parchment transition">
+                Cancel
+              </button>
+              <button type="submit" id="save-box-btn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-charcoal text-cream font-semibold hover:bg-terracotta transition shadow-lg shadow-charcoal/10 flex items-center justify-center gap-2">
+                <i data-lucide="check" class="w-4 h-4"></i>
+                <span>Save Memory Box</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. FIREBASE INITIALIZATION & AUTH
+    // =========================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'lass-mayor-2026';
+    const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const boxesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'memoryBoxes');
+
+    // Global App State
+    let currentUser = null;
+    let allBoxes = [];
+    let activeViewerBox = null;
+    let editorPhotos = [];
+    let editorVideos = [];
+    let pendingDeleteId = null;
+    let unsubscribeBoxes = null;
+
+    // Demo box seeded once if collection is empty
+    const DEMO_BOX = {
+      name: 'Sample Friend',
+      code: 'DEMO2026',
+      subtitle: 'Partner in Laughter & Good Chaos',
+      accentColor: '#D96B43',
+      pullQuote: 'Some people turn ordinary days into the stories we will tell forever.',
+      letter: `I wanted to take a quiet moment before the year wraps up to say thank you—truly, deeply thank you—for being such a bright part of 2026.\n\nFrom the spontaneous catch-ups and endless voice notes to the moments you showed up without being asked, your energy made this year lighter, funnier, and far more memorable. I don't think I say it often enough, so here it is in magazine print: you are deeply appreciated.\n\nHere's to even more shared tables, inside jokes, and big wins in the year ahead. Keep shining the way you do.`,
+      photos: [
+        {
+          url: 'https://placehold.co/800x600/F3EDE2/1E1E1E?text=Sunset+Hangout',
+          caption: 'Golden hour & the best conversations'
+        },
+        {
+          url: 'https://placehold.co/600x750/E6ECE4/1E1E1E?text=Coffee+Run',
+          caption: 'Quick coffee that turned into 3 hours'
+        },
+        {
+          url: 'https://placehold.co/800x600/F6E7DD/1E1E1E?text=Celebration+Night',
+          caption: 'Toasting to every single win!'
+        }
+      ],
+      videos: [
+        {
+          title: 'A Little Throwback Reel',
+          url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+          caption: 'Press play when you need a smile'
+        }
+      ],
+      signOff: 'Lass Mayor',
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+
+    async function initApp() {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        // Seed demo box once if empty
+        await seedDemoIfEmpty();
+
+        // Listen for real-time updates
+        listenToBoxes();
+
+        // Check URL parameter ?code=... for direct share link auto-unlock
+        const params = new URLSearchParams(window.location.search);
+        const urlCode = params.get('code');
+        if (urlCode) {
+          document.getElementById('access-code-input').value = urlCode.toUpperCase();
+          await unlockByCode(urlCode);
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('Could not connect to archive. Please refresh.', 'error');
+      } finally {
+        lucide.createIcons();
+      }
+    }
+
+    async function seedDemoIfEmpty() {
+      if (!currentUser) return;
+      try {
+        const snapshot = await getDocs(boxesCollectionRef);
+        if (snapshot.empty) {
+          await addDoc(boxesCollectionRef, DEMO_BOX);
+        }
+      } catch (err) {
+        console.error('Seed check error:', err);
+      }
+    }
+
+    function listenToBoxes() {
+      if (!currentUser) return;
+      if (unsubscribeBoxes) unsubscribeBoxes();
+
+      unsubscribeBoxes = onSnapshot(
+        boxesCollectionRef,
+        (snapshot) => {
+          allBoxes = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          allBoxes.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAdminGrid();
+        },
+        (error) => {
+          console.error('Firestore snapshot error:', error);
+          showToast('Error syncing memory boxes.', 'error');
+        }
+      );
+    }
+
+    // =========================================================
+    // 2. TOAST & CONFETTI HELPERS
+    // =========================================================
+    window.showToast = function (message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600 text-white' : type === 'success' ? 'bg-sage text-white' : 'bg-charcoal text-cream';
+      el.className = `${bg} px-5 py-2.5 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 animate-fade-up`;
+      el.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    };
+
+    function fireConfetti(accent = '#D96B43') {
+      if (typeof confetti === 'undefined') return;
+      confetti({
+        particleCount: 95,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: [accent, '#D4A359', '#7D9B76', '#FAF7F2', '#1E1E1E']
+      });
+    }
+
+    function copyTextToClipboard(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Could not copy link automatically.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // =========================================================
+    // 3. VIEW NAVIGATION
+    // =========================================================
+    function showView(viewId) {
+      ['view-landing', 'view-viewer', 'view-admin'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    window.goHome = function () {
+      activeViewerBox = null;
+      stopAmbientMusic();
+      try {
+        if (window.location.protocol !== 'blob:') {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('code');
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (e) {
+        // Ignore History API restrictions in sandboxed/blob preview frames
+      }
+      document.getElementById('unlock-error').classList.add('hidden');
+      showView('view-landing');
+    };
+
+    window.fillDemoCode = function () {
+      const input = document.getElementById('access-code-input');
+      input.value = 'DEMO2026';
+      input.focus();
+    };
+
+    // =========================================================
+    // 4. GUEST UNLOCK & MAGAZINE VIEWER
+    // =========================================================
+    window.handleUnlock = async function (event) {
+      event.preventDefault();
+      const input = document.getElementById('access-code-input');
+      await unlockByCode(input.value);
+    };
+
+    async function unlockByCode(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      const errorEl = document.getElementById('unlock-error');
+      errorEl.classList.add('hidden');
+
+      if (!code) return;
+
+      let match = allBoxes.find((b) => (b.code || '').trim().toUpperCase() === code);
+
+      // If boxes haven't loaded yet, do a direct fetch
+      if (!match && currentUser) {
+        try {
+          const snap = await getDocs(boxesCollectionRef);
+          allBoxes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          match = allBoxes.find((b) => (b.code || '').trim().toUpperCase() === code);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      if (!match) {
+        errorEl.textContent = "Hmm, we couldn't find a memory box with that code. Double-check the spelling and try again!";
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      openViewer(match);
+    }
+
+    function openViewer(box) {
+      activeViewerBox = box;
+      const accent = box.accentColor || '#D96B43';
+      const content = document.getElementById('viewer-content');
+      const envelope = document.getElementById('envelope-reveal');
+      const footerSignoff = document.getElementById('viewer-footer-signoff');
+
+      // Show sealed envelope first, hide spread until user taps to open
+      document.getElementById('envelope-recipient-name').textContent = box.name || 'Friend';
+      document.getElementById('envelope-signoff').textContent = box.signOff || 'Lass Mayor';
+      envelope.classList.remove('hidden');
+      envelope.classList.add('flex');
+      content.classList.add('hidden');
+
+      // Update URL with code for easy sharing
+      try {
+        if (window.location.protocol !== 'blob:') {
+          const url = new URL(window.location.href);
+          url.searchParams.set('code', box.code);
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (e) {
+        // Ignore History API restrictions in sandboxed/blob preview frames
+      }
+
+      // Format letter paragraphs
+      const paragraphs = (box.letter || '')
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p, idx) => {
+          const cls = idx === 0 ? 'drop-cap text-lg sm:text-xl leading-relaxed text-charcoal/90' : 'text-lg sm:text-xl leading-relaxed text-charcoal/90';
+          return `<p class="${cls}">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+        })
+        .join('');
+
+      // Photos Polaroid Grid
+      const tiltClasses = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4'];
+      const photosHtml = (box.photos || []).length > 0
+        ? `
+          <section class="space-y-8 animate-fade-up">
+            <div class="text-center">
+              <p class="font-hand text-2xl sm:text-3xl mb-1" style="color: ${accent}">Snapshots & smiles</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Captured Moments</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 pt-2">
+              ${box.photos.map((photo, idx) => `
+                <figure class="polaroid ${tiltClasses[idx % tiltClasses.length]} cursor-pointer" onclick="openLightbox(${idx})">
+                  <div class="washi-tape"></div>
+                  <div class="overflow-hidden rounded-sm bg-parchment/50 aspect-[4/3]">
+                    <img src="${escapeAttr(photo.url)}" alt="${escapeAttr(photo.caption || 'Memory photo')}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F3EDE2/6B655D?text=Photo+Memory'" />
+                  </div>
+                  ${photo.caption ? `<figcaption class="font-hand text-xl sm:text-2xl text-center text-charcoal mt-3 px-1">${escapeHtml(photo.caption)}</figcaption>` : ''}
+                </figure>
+              `).join('')}
+            </div>
+          </section>
+        `
+        : '';
+
+      // Videos Section
+      const videosHtml = (box.videos || []).length > 0
+        ? `
+          <section class="space-y-8 animate-fade-up">
+            <div class="text-center">
+              <p class="font-hand text-2xl sm:text-3xl mb-1" style="color: ${accent}">Press play</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Reels & Videos</h2>
+            </div>
+            <div class="grid grid-cols-1 ${box.videos.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-8">
+              ${box.videos.map((video) => `
+                <div class="bg-white rounded-2xl border border-charcoal/10 overflow-hidden shadow-lg shadow-charcoal/5">
+                  <div class="aspect-video bg-charcoal w-full">
+                    ${renderVideoEmbed(video.url)}
+                  </div>
+                  <div class="p-5">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">${escapeHtml(video.title || 'A Special Clip')}</h3>
+                    ${video.caption ? `<p class="font-hand text-xl text-muted mt-1">${escapeHtml(video.caption)}</p>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `
+        : '';
+
+      content.innerHTML = `
+        <!-- Hero Spread -->
+        <header class="text-center max-w-3xl mx-auto space-y-5 animate-fade-up pt-2" style="--accent-color: ${accent}">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] border" style="color: ${accent}; border-color: ${accent}40; background: ${accent}10;">
+            ${escapeHtml(box.subtitle || '2026 Special Feature')}
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-charcoal leading-[1.02]">
+            ${escapeHtml(box.name)}
+          </h1>
+
+          ${box.pullQuote ? `
+            <blockquote class="font-serif italic text-xl sm:text-2xl text-muted max-w-2xl mx-auto leading-relaxed pt-2">
+              &ldquo;${escapeHtml(box.pullQuote)}&rdquo;
+            </blockquote>
+          ` : ''}
+
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <span class="h-px w-12" style="background: ${accent}50"></span>
+            <i data-lucide="sparkles" class="w-4 h-4" style="color: ${accent}"></i>
+            <span class="h-px w-12" style="background: ${accent}50"></span>
+          </div>
+        </header>
+
+        <!-- The Letter Section -->
+        ${box.letter ? `
+          <section class="max-w-2xl mx-auto bg-white rounded-3xl border border-charcoal/10 shadow-xl shadow-charcoal/5 p-7 sm:p-12 relative animate-fade-up" style="--accent-color: ${accent}">
+            <div class="flex items-center justify-between border-b border-charcoal/10 pb-4 mb-8">
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-muted">The Letter</span>
+              <span class="font-hand text-xl" style="color: ${accent}">for you</span>
+            </div>
+
+            <div class="space-y-5">
+              ${paragraphs}
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-charcoal/10 text-right">
+              <p class="text-xs uppercase tracking-[0.2em] text-muted mb-1">Always cheering you on,</p>
+              <p class="font-hand text-4xl font-semibold" style="color: ${accent}">${escapeHtml(box.signOff || 'Lass Mayor')}</p>
+            </div>
+          </section>
+        ` : ''}
+
+        ${photosHtml}
+        ${videosHtml}
+      `;
+
+      footerSignoff.textContent = `With love, ${box.signOff || 'Lass Mayor'}`;
+      showView('view-viewer');
+    }
+
+    window.breakEnvelopeSeal = function () {
+      const envelope = document.getElementById('envelope-reveal');
+      const content = document.getElementById('viewer-content');
+      envelope.classList.add('hidden');
+      envelope.classList.remove('flex');
+      content.classList.remove('hidden');
+      fireConfetti(activeViewerBox?.accentColor || '#D96B43');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    // Cozy Ambient Music Toggle (Web Audio API - zero external files)
+    let musicCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+
+    window.toggleAmbientMusic = function () {
+      const label = document.getElementById('music-toggle-label');
+      if (isMusicPlaying) {
+        stopAmbientMusic();
+        return;
+      }
+      try {
+        musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+        let step = 0;
+        const playNote = () => {
+          if (!musicCtx || !isMusicPlaying) return;
+          const osc = musicCtx.createOscillator();
+          const gain = musicCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], musicCtx.currentTime);
+          gain.gain.setValueAtTime(0.0001, musicCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.045, musicCtx.currentTime + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, musicCtx.currentTime + 1.4);
+          osc.connect(gain);
+          gain.connect(musicCtx.destination);
+          osc.start();
+          osc.stop(musicCtx.currentTime + 1.45);
+          step++;
+        };
+        isMusicPlaying = true;
+        if (label) label.textContent = 'Music On';
+        playNote();
+        musicInterval = setInterval(playNote, 900);
+        showToast('Cozy chimes playing 🎵', 'info');
+      } catch (e) {
+        showToast('Audio could not start in this browser.', 'error');
+      }
+    };
+
+    function stopAmbientMusic() {
+      isMusicPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      if (musicCtx) {
+        musicCtx.close().catch(() => {});
+        musicCtx = null;
+      }
+      const label = document.getElementById('music-toggle-label');
+      if (label) label.textContent = 'Music Off';
+    }
+
+    function renderVideoEmbed(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+
+      // YouTube (watch, youtu.be, shorts, embed)
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+
+      // Google Drive preview link
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) {
+        return `<iframe class="w-full h-full" src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay" allowfullscreen></iframe>`;
+      }
+
+      // Direct MP4 / WebM video
+      return `<video controls class="w-full h-full object-contain bg-black"><source src="${escapeAttr(url)}" />Your browser does not support video playback.</video>`;
+    }
+
+    window.copyCurrentBoxLink = function () {
+      if (!activeViewerBox) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('code', activeViewerBox.code);
+      copyTextToClipboard(url.toString());
+    };
+
+    // Lightbox
+    window.openLightbox = function (idx) {
+      if (!activeViewerBox || !activeViewerBox.photos[idx]) return;
+      const photo = activeViewerBox.photos[idx];
+      document.getElementById('lightbox-img').src = photo.url;
+      document.getElementById('lightbox-caption').textContent = photo.caption || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeLightbox = function (event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================
+    // 5. ADMIN LOGIN & DASHBOARD
+    // =========================================================
+    window.openAdminModal = function () {
+      if (sessionStorage.getItem('lass_mayor_admin') === 'unlocked') {
+        showView('view-admin');
+        renderAdminGrid();
+        return;
+      }
+      const modal = document.getElementById('admin-login-modal');
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-password-input').value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    };
+
+    window.closeAdminModal = function (event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.handleAdminLogin = function (event) {
+      event.preventDefault();
+      const val = document.getElementById('admin-password-input').value.trim();
+      const err = document.getElementById('admin-login-error');
+
+      if (val === 'Clarion') {
+        sessionStorage.setItem('lass_mayor_admin', 'unlocked');
+        closeAdminModal();
+        showView('view-admin');
+        renderAdminGrid();
+        fireConfetti('#D96B43');
+        showToast('Welcome to Creator Studio, Lass Mayor! ✨', 'success');
+      } else {
+        err.textContent = 'Incorrect password. Hint: It starts with a capital C.';
+        err.classList.remove('hidden');
+      }
+    };
+
+    window.exitAdmin = function () {
+      closeBoxEditor();
+      showView('view-landing');
+    };
+
+    function renderAdminGrid() {
+      const grid = document.getElementById('admin-boxes-grid');
+      const stats = document.getElementById('admin-stats');
+      if (!grid || !stats) return;
+
+      stats.textContent = `${allBoxes.length} ${allBoxes.length === 1 ? 'memory box' : 'memory boxes'} created`;
+
+      if (allBoxes.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-charcoal/20 p-12 text-center">
+            <i data-lucide="package-open" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+            <h3 class="font-serif text-2xl font-bold text-charcoal">No memory boxes yet</h3>
+            <p class="text-sm text-muted mt-1 mb-5">Click "New Memory Box" to create your first appreciation spread.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = allBoxes.map((box) => {
+        const accent = box.accentColor || '#D96B43';
+        const photoCount = (box.photos || []).length;
+        const videoCount = (box.videos || []).length;
+        return `
+          <div class="bg-white rounded-2xl border border-charcoal/10 shadow-sm hover:shadow-md transition flex flex-col overflow-hidden">
+            <div class="h-2 w-full" style="background:${accent}"></div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-2xl font-bold text-charcoal leading-tight">${escapeHtml(box.name)}</h3>
+                  <span class="px-2.5 py-1 rounded-full bg-parchment text-charcoal text-[11px] font-bold tracking-wider uppercase shrink-0">
+                    ${escapeHtml(box.code)}
+                  </span>
+                </div>
+                <p class="text-sm text-muted mt-1 line-clamp-1">${escapeHtml(box.subtitle || '2026 Memory Box')}</p>
+                <div class="flex items-center gap-3 mt-4 text-xs text-muted font-medium">
+                  <span class="inline-flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5"></i> ${photoCount}</span>
+                  <span class="inline-flex items-center gap-1"><i data-lucide="video" class="w-3.5 h-3.5"></i> ${videoCount}</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-charcoal/10 flex flex-wrap items-center gap-2">
+                <button onclick="previewBoxById('${box.id}')" class="flex-1 py-2 px-3 rounded-xl bg-charcoal text-cream text-xs font-semibold hover:bg-terracotta transition inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview
+                </button>
+                <button onclick="copyShareLink('${escapeAttr(box.code)}')" class="p-2 rounded-xl border border-charcoal/15 text-charcoal hover:bg-parchment transition" title="Copy direct link">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+                <button onclick="editBoxById('${box.id}')" class="p-2 rounded-xl border border-charcoal/15 text-charcoal hover:bg-parchment transition" title="Edit">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="promptDeleteBox('${box.id}', '${escapeAttr(box.name)}')" class="p-2 rounded-xl border border-charcoal/15 text-red-600 hover:bg-red-50 transition" title="Delete">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    window.previewBoxById = function (id) {
+      const box = allBoxes.find((b) => b.id === id);
+      if (box) openViewer(box);
+    };
+
+    window.copyShareLink = function (code) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('code', code);
+      copyTextToClipboard(url.toString());
+    };
+
+    window.promptDeleteBox = function (id, name) {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-text').textContent = `Are you sure you want to delete "${name}"? This cannot be undone.`;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDeleteModal = function (event) {
+      if (event && event.target !== event.currentTarget) return;
+      pendingDeleteId = null;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.executeDelete = async function () {
+      if (!pendingDeleteId || !currentUser) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'memoryBoxes', pendingDeleteId));
+        showToast('Memory box deleted.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not delete memory box.', 'error');
+      } finally {
+        closeDeleteModal();
+      }
+    };
+
+    // =========================================================
+    // 6. CREATE / EDIT EDITOR
+    // =========================================================
+    document.querySelectorAll('.theme-swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const color = btn.getAttribute('data-color');
+        setAccentColorSelection(color);
+      });
+    });
+
+    function setAccentColorSelection(color) {
+      document.getElementById('field-accent').value = color;
+      document.querySelectorAll('.theme-swatch').forEach((b) => {
+        if (b.getAttribute('data-color') === color) {
+          b.classList.add('border-charcoal');
+          b.classList.remove('border-transparent');
+        } else {
+          b.classList.remove('border-charcoal');
+          b.classList.add('border-transparent');
+        }
+      });
+    }
+
+    window.generateSecretCode = function () {
+      const nameVal = document.getElementById('field-name').value.trim();
+      const firstWord = nameVal ? nameVal.split(/\s+/)[0].replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6) : 'LOVE';
+      const rand = Math.floor(10 + Math.random() * 89);
+      document.getElementById('field-code').value = `${firstWord}${rand}`;
+    };
+
+    window.openBoxEditor = function (box = null) {
+      document.getElementById('admin-list-panel').classList.add('hidden');
+      document.getElementById('admin-editor-panel').classList.remove('hidden');
+
+      document.getElementById('editor-heading').textContent = box ? 'Edit Memory Box' : 'Create Memory Box';
+      document.getElementById('edit-box-id').value = box ? box.id : '';
+      document.getElementById('field-name').value = box ? (box.name || '') : '';
+      document.getElementById('field-code').value = box ? (box.code || '') : '';
+      document.getElementById('field-subtitle').value = box ? (box.subtitle || '') : '';
+      document.getElementById('field-signoff').value = box ? (box.signOff || 'Lass Mayor') : 'Lass Mayor';
+      document.getElementById('field-quote').value = box ? (box.pullQuote || '') : '';
+      document.getElementById('field-letter').value = box ? (box.letter || '') : '';
+      setAccentColorSelection(box ? (box.accentColor || '#D96B43') : '#D96B43');
+
+      editorPhotos = box && box.photos ? box.photos.map((p) => ({ ...p })) : [];
+      editorVideos = box && box.videos ? box.videos.map((v) => ({ ...v })) : [];
+
+      renderEditorPhotos();
+      renderEditorVideos();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    window.editBoxById = function (id) {
+      const box = allBoxes.find((b) => b.id === id);
+      if (box) openBoxEditor(box);
+    };
+
+    window.closeBoxEditor = function () {
+      document.getElementById('admin-editor-panel').classList.add('hidden');
+      document.getElementById('admin-list-panel').classList.remove('hidden');
+    };
+
+    // Photos Manager
+    function renderEditorPhotos() {
+      const list = document.getElementById('editor-photos-list');
+      if (editorPhotos.length === 0) {
+        list.innerHTML = `<p class="text-xs text-muted italic py-2">No photos added yet.</p>`;
+        return;
+      }
+      list.innerHTML = editorPhotos.map((p, idx) => `
+        <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center bg-cream p-3 rounded-2xl border border-charcoal/10">
+          <img src="${escapeAttr(p.url || 'https://placehold.co/120x90/F3EDE2/6B655D?text=Photo')}" class="w-20 h-16 object-cover rounded-lg bg-parchment shrink-0" onerror="this.src='https://placehold.co/120x90/F3EDE2/6B655D?text=URL'" />
+          <div class="flex-1 w-full space-y-2">
+            <input type="text" value="${escapeAttr(p.url || '')}" oninput="updateEditorPhoto(${idx}, 'url', this.value)" placeholder="Image URL" class="w-full px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs outline-none focus:border-terracotta" />
+            <input type="text" value="${escapeAttr(p.caption || '')}" oninput="updateEditorPhoto(${idx}, 'caption', this.value)" placeholder="Handwritten caption (optional)" class="w-full px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs outline-none focus:border-terracotta" />
+          </div>
+          <button type="button" onclick="removeEditorPhoto(${idx})" class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.addPhotoUrlRow = function () {
+      editorPhotos.push({ url: '', caption: '' });
+      renderEditorPhotos();
+    };
+
+    window.updateEditorPhoto = function (idx, field, val) {
+      if (editorPhotos[idx]) editorPhotos[idx][field] = val;
+    };
+
+    window.removeEditorPhoto = function (idx) {
+      editorPhotos.splice(idx, 1);
+      renderEditorPhotos();
+    };
+
+    // Compress uploaded images to lightweight Data URL so they store cleanly in Firestore
+    window.handlePhotoFileUpload = function (event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.72);
+            editorPhotos.push({ url: compressed, caption: '' });
+            renderEditorPhotos();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    };
+
+    // Videos Manager
+    function renderEditorVideos() {
+      const list = document.getElementById('editor-videos-list');
+      if (editorVideos.length === 0) {
+        list.innerHTML = `<p class="text-xs text-muted italic py-2">No videos added yet.</p>`;
+        return;
+      }
+      list.innerHTML = editorVideos.map((v, idx) => `
+        <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center bg-cream p-3 rounded-2xl border border-charcoal/10">
+          <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(v.title || '')}" oninput="updateEditorVideo(${idx}, 'title', this.value)" placeholder="Video title" class="w-full px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs outline-none focus:border-terracotta" />
+            <input type="text" value="${escapeAttr(v.url || '')}" oninput="updateEditorVideo(${idx}, 'url', this.value)" placeholder="YouTube, Drive, or MP4 URL" class="w-full px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs outline-none focus:border-terracotta" />
+            <input type="text" value="${escapeAttr(v.caption || '')}" oninput="updateEditorVideo(${idx}, 'caption', this.value)" placeholder="Short caption (optional)" class="sm:col-span-2 w-full px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs outline-none focus:border-terracotta" />
+          </div>
+          <button type="button" onclick="removeEditorVideo(${idx})" class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.addVideoRow = function () {
+      editorVideos.push({ title: '', url: '', caption: '' });
+      renderEditorVideos();
+    };
+
+    window.updateEditorVideo = function (idx, field, val) {
+      if (editorVideos[idx]) editorVideos[idx][field] = val;
+    };
+
+    window.removeEditorVideo = function (idx) {
+      editorVideos.splice(idx, 1);
+      renderEditorVideos();
+    };
+
+    window.handleSaveBox = async function (event) {
+      event.preventDefault();
+      if (!currentUser) {
+        showToast('Not connected yet. Please try again.', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('save-box-btn');
+      saveBtn.disabled = true;
+
+      const editId = document.getElementById('edit-box-id').value;
+      const code = document.getElementById('field-code').value.trim().toUpperCase();
+
+      const payload = {
+        name: document.getElementById('field-name').value.trim(),
+        code,
+        subtitle: document.getElementById('field-subtitle').value.trim(),
+        signOff: document.getElementById('field-signoff').value.trim() || 'Lass Mayor',
+        accentColor: document.getElementById('field-accent').value || '#D96B43',
+        pullQuote: document.getElementById('field-quote').value.trim(),
+        letter: document.getElementById('field-letter').value.trim(),
+        photos: editorPhotos.filter((p) => (p.url || '').trim() !== ''),
+        videos: editorVideos.filter((v) => (v.url || '').trim() !== ''),
+        updatedAt: Date.now()
+      };
+
+      try {
+        if (editId) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'memoryBoxes', editId), payload);
+          showToast('Memory box updated!', 'success');
+        } else {
+          payload.createdAt = Date.now();
+          await addDoc(boxesCollectionRef, payload);
+          showToast('Memory box created!', 'success');
+        }
+        closeBoxEditor();
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('Error saving memory box. If uploading huge photos, try fewer or use URLs.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    // Security / Escaping Helpers
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
